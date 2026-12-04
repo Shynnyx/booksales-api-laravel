@@ -26,11 +26,16 @@ Route::get('/books', [BookController::class, 'index']);
 
 // Admin Only Routes
 Route::middleware(['auth:sanctum', 'admin'])->group(function () {
+
     Route::apiResource('genres', GenreController::class)
         ->only(['store', 'update', 'destroy']);
 
     Route::apiResource('authors', AuthorController::class)
         ->only(['store', 'update', 'destroy']);
+
+    // Books CRUD
+    Route::apiResource('books', BookController::class)
+        ->only(['store', 'show', 'update', 'destroy']);
 });
 
 // Transaction Routes
